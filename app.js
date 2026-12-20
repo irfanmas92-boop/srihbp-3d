@@ -230,7 +230,7 @@ pengurus.onProgress = (_u, n, jumlah) => { muatIsi.style.width = `${Math.round(n
 const draco = new DRACOLoader(pengurus).setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
 const gltf = new GLTFLoader(pengurus).setDRACOLoader(draco);
 const bar = (u, nama) => new Promise((ok, gagal) => gltf.load(u, ok, e => {
-  if (e.total) { muatTeks.textContent = `Memuatkan ${nama}… ${Math.round(e.loaded / e.total * 100)}%`; }
+  if (e.total) { muatTeks.textContent = `Memuatkan ${nama}… ${Math.min(100, Math.round(e.loaded / e.total * 100))}%`; }
 }, gagal));
 
 // Peranan bahan: dedaun beralfa, kaca, logam bumbung, cat kereta berlapis jernih.
