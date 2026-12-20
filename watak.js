@@ -15,7 +15,7 @@ const TINGGI = { kanak: 1.38, dewasa: 1.735 };
 export async function muatWatak(loader) {
   const ambil = u => new Promise((ok, gagal) => loader.load(u, ok, undefined, gagal));
   try {
-    const [k, d] = await Promise.all([ambil('model/watak_kanak.glb?v=1'), ambil('model/watak_dewasa.glb?v=1')]);
+    const [k, d] = await Promise.all([ambil('model/watak_kanak.glb?v=3'), ambil('model/watak_dewasa.glb?v=3')]);
     ASET.kanak = k; ASET.dewasa = d;
   } catch (e) { console.warn('Watak Blender gagal dimuat, guna watak prosedur', e); }
 }
@@ -27,11 +27,11 @@ export function buatWatak(o = {}) {
   const model = klonRangka(aset.scene); akar.add(model);
   const kulit = o.kulit ?? KULIT[0], baju = o.baju ?? '#2456b8';
   const warna = {
-    kulit, baju, lengan: o.lengan === 'panjang' ? baju : kulit, seluar: o.seluar ?? '#1f2a44', kasut: o.kasut ?? '#1c1d20',
+    kulit, baju, lengan: o.lengan === 'panjang' || o.jantina === 'P' ? baju : kulit, seluar: o.seluar ?? '#1f2a44', kasut: o.kasut ?? '#1c1d20',
     rambut: o.rambut ?? '#1b1512', kening: o.rambut ?? '#1b1512', tudung: o.tudung ?? '#f2f2ee', topi: o.warnaTopi ?? '#22303f',
-    apron: o.apron ?? '#f4f1ea', kain: o.kain ?? '#2f8a86',
+    apron: o.apron ?? '#f4f1ea', kain: o.kain ?? (o.jantina === 'P' ? o.seluar ?? '#1f2a44' : '#2f8a86'),
   };
-  const nampak = { rambut: o.jantina !== 'P', tudung: o.jantina === 'P', songkok: o.kepala === 'songkok', topi: o.kepala === 'topi', apron: !!o.apron, kain: !!o.kain };
+  const nampak = { rambut: o.jantina !== 'P', tudung: o.jantina === 'P', songkok: o.kepala === 'songkok', topi: o.kepala === 'topi', apron: !!o.apron, kain: !!o.kain && o.jantina !== 'P', jubah: o.jantina === 'P' };
   const salinan = new Map();
   model.traverse(m => {
     const nama = m.name.replace(/_\d+$/, '');
@@ -42,7 +42,7 @@ export function buatWatak(o = {}) {
     if (!salinan.has(asal)) {
       const b = asal.clone(); const c = warna[asal.name];
       if (c) b.color.set(c);
-      if (/baju|seluar|lengan|tudung|kain|apron|topi|songkok/.test(asal.name)) { b.roughness = 0.88; b.envMapIntensity = 0.5; }
+      if (/baju|seluar|lengan|tudung|kain|apron|topi|songkok|jubah/.test(asal.name)) { b.roughness = 0.88; b.envMapIntensity = 0.5; }
       if (asal.name === 'kulit') { b.roughness = 0.55; b.envMapIntensity = 0.6; }
       if (/mata/.test(asal.name)) { b.roughness = 0.15; }
       salinan.set(asal, b);

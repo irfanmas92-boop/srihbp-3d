@@ -6,8 +6,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { buatWatak, muatWatak, RUMAH, KULIT } from './watak.js?v=6';
-import { pasangMisi } from './misi.js?v=7';
+import { buatWatak, muatWatak, RUMAH, KULIT } from './watak.js?v=8';
+import { pasangMisi } from './misi.js?v=8';
 import { buatPaipRender, buatAwan, buatRumput, buatLadang, buatVfx, buatCincinJauh } from './grafik.js?v=11';
 
 const B = (x, y, z = 0) => new THREE.Vector3(x, z, -y);
@@ -504,7 +504,8 @@ function kemasKamera(dt, bob) {
   camera.lookAt(lihat.copy(pivot).addScaledVector(depan, 2));
 }
 function spawnPintuMasuk() {
-  Object.assign(PEMAIN, { x: -46, y: -46, yaw: Math.atan2(-32, 76), pitch: -0.18 });
+  Object.assign(PEMAIN, { x: -13.5, y: 27.6, h: 0, yaw: 0, pitch: -0.15 });   // depan Pak Cik Pengawal, menghadapnya
+  arahBadan = PEMAIN.yaw + Math.PI;
   PEMAIN.h = arasLantai();
 }
 function mulaSemula() {
@@ -618,9 +619,7 @@ addEventListener('keydown', e => { if (jalan && e.code === 'KeyV' && !e.repeat) 
 
 function masukJalan() {
   if (!MISI.S.pilihan) { pilihEl.hidden = false; return; }
-  if (!MISI.S.pos && !jalanPernah) spawnPintuMasuk();
-  else if (MISI.S.pos && !jalanPernah) Object.assign(PEMAIN, MISI.S.pos);
-  jalanPernah = true;
+  spawnPintuMasuk();
   MISI.aktif = true;
   hentiTour(); anim = null; jalan = true; controls.enabled = false;
   camera.fov = 70; camera.near = 0.12; camera.updateProjectionMatrix();
@@ -630,7 +629,6 @@ function masukJalan() {
   PEMAIN.h = arasLantai(); dekatLama = '';
   aturBayang(55); if (RUMPUT) RUMPUT.nampak = true;
 }
-let jalanPernah = false;
 function keluarJalan() {
   jalan = false; document.exitPointerLock?.(); MISI.aktif = false; MISI.simpan();
   if (avatar) avatar.kumpulan.visible = true;

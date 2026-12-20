@@ -1,7 +1,7 @@
 // Sistem misi "Hari Pertama": NPC, dialog, buku tercicir, bola futsal, tiang cahaya & penunjuk arah, bunyi, simpanan.
 // Semua kedudukan dalam koordinat Blender (x timur, y utara); B() menukar ke Three.
 import * as THREE from 'three';
-import { buatWatak, tandaMisi, RUMAH, KULIT } from './watak.js?v=6';
+import { buatWatak, tandaMisi, RUMAH, KULIT } from './watak.js?v=8';
 
 const SIMPAN = 'sekolah3d-misi-v1';
 export function bacaSimpanan() {
